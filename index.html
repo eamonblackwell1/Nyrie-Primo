@@ -72,10 +72,12 @@
     align-items:center;
     position:relative;
     color:var(--cream);
-    /* Swap: hero.jpg (Kyoto full bloom or a Kumano cedar trail, 1920px+, subtle dark overlay baked in) */
     background:
-      linear-gradient(180deg,rgba(17,17,17,0.72) 0%,rgba(26,26,26,0.55) 45%,rgba(17,17,17,0.88) 100%),
+      linear-gradient(180deg,rgba(17,17,17,0.72) 0%,rgba(26,26,26,0.5) 45%,rgba(17,17,17,0.9) 100%),
+      url('images/hero.jpg'),
       radial-gradient(120% 90% at 75% 15%,#3a2b2e 0%,#241a1c 45%,#141011 100%);
+    background-size:cover;
+    background-position:center;
   }
   .hero .container{width:100%;}
   .hero-meta{
@@ -262,6 +264,18 @@
     .callout{padding:32px;}
     .mirror .prose p{font-size:17.5px;}
   }
+
+  .section-img{
+    aspect-ratio:16/9;
+    background-size:cover; background-position:center;
+    max-width:900px; margin:56px 0 0;
+  }
+  .card-img{
+    aspect-ratio:3/2;
+    background-size:cover; background-position:center;
+    margin:-38px -38px 28px -38px;
+  }
+  @media (max-width:768px){ .card-img{ margin:-32px -32px 24px -32px; } }
 </style>
 </head>
 <body>
@@ -354,6 +368,9 @@
       <p class="reveal">There is a return built into these first days. In 1981 you stayed at the New Otani with your parents, and you still have the photographs of its garden. That garden is four hundred years old and still there. We put an evening at the New Otani back on your itinerary, forty-five years later, for a walk through it and a drink looking out over it. Some trips are worth closing a loop.</p>
       <p class="reveal">Beyond that: Asakusa early in the morning, before the crowds, the one Tokyo temple worth the hour. The basement food halls you mentioned, the depachika, walked with someone who knows which counter does the best of each thing. And if you want a clear day looking at Mount Fuji, we take you out to Hakone. March gives the clearest views of the year. The climb itself is a summer season, so this is Fuji at its most photogenic, seen from an onsen town rather than a trailhead.</p>
     </div>
+    <!-- Photo: "Hotel New Otani Tokyo (Japanese Garden)" by Kakidai, CC BY-SA 4.0, via Wikimedia Commons -->
+    <div class="section-img reveal" role="img" aria-label="The four-hundred-year-old Japanese garden at Hotel New Otani, Tokyo"
+         style="background-image:url('images/tokyo-newotani.jpg'), linear-gradient(135deg,#3a2f2b,#20191a);"></div>
   </div>
 </section>
 
@@ -383,30 +400,41 @@
 
     <div class="cards">
       <div class="card reveal">
+        <div class="card-img" role="img" aria-label="Cherry blossoms over a stone canal path in Kyoto"
+             style="background-image:url('images/kyoto-bloom.jpg'), linear-gradient(135deg,#5a3a40,#2c2023);"></div>
         <span class="tag">Kyoto · in full bloom</span>
         <div class="card-line"></div>
         <h3>Kyoto in Bloom</h3>
         <p>The Philosopher's Path under cherry blossom, exactly the walk you named. Kinkaku-ji, the golden temple, which earns its place. A morning of tea and quiet, and a machiya townhouse or a fine ryokan to come back to. Two or three temples across the whole city, chosen with care, not a checklist of twenty.</p>
       </div>
       <div class="card reveal">
+        <div class="card-img" role="img" aria-label="Stone lanterns among cedar trees at Okunoin, Koyasan"
+             style="background-image:url('images/koyasan.jpg'), linear-gradient(135deg,#2e3a34,#181f1c);"></div>
         <span class="tag">Koyasan · the still center</span>
         <div class="card-line"></div>
         <h3>A Night on the Mountain</h3>
         <p>One night in a working Shingon monastery on Mount Koya. Vegetarian temple cuisine served in your room, the dawn fire ritual if you wake for it, and the lantern-lit paths of Okunoin, the great cemetery in the cedars, after dark. This is the one deep temple experience that makes all the others unnecessary.</p>
       </div>
       <div class="card reveal">
+        <!-- Photo: "Daimonzaka" by AIR ISLAND, CC BY-SA 4.0, via Wikimedia Commons -->
+        <div class="card-img" role="img" aria-label="Ancient stone steps rising through cedar forest on the Kumano Kodo"
+             style="background-image:url('images/kumano.jpg'), linear-gradient(135deg,#33403a,#141a17);"></div>
         <span class="tag">Kumano Kodo · on foot</span>
         <div class="card-line"></div>
         <h3>The Pilgrim Trails</h3>
         <p>Two or three days walking the Kumano Kodo, the thousand-year-old pilgrimage routes through the Kii mountains, with a private English-speaking guide. Village inns at night, a hot spring at the end of each day, and World Heritage forest with no tour buses in sight. This is where your legs get their trip.</p>
       </div>
       <div class="card reveal">
+        <div class="card-img" role="img" aria-label="The floating red torii gate at Miyajima at dusk"
+             style="background-image:url('images/miyajima.jpg'), linear-gradient(135deg,#5a3f34,#241a15);"></div>
         <span class="tag">Hiroshima + Miyajima</span>
         <div class="card-line"></div>
         <h3>West to the Sea Gate</h3>
         <p>Hiroshima, which you asked for, given the time and the weight it deserves. Then across to Miyajima and its floating red torii gate, and a night on the island after the day crowds leave, when the deer and the tide have the place back.</p>
       </div>
       <div class="card reveal">
+        <div class="card-img" role="img" aria-label="Clear blue coastal water in Okinawa"
+             style="background-image:url('images/okinawa.jpg'), linear-gradient(135deg,#2b4650,#14232a);"></div>
         <span class="tag">Okinawa · the finish</span>
         <div class="card-line"></div>
         <h3>South to Okinawa</h3>
@@ -525,6 +553,8 @@
     </div>
   </div>
 </section>
+
+<footer style="padding:18px 60px;font-family:'Sen',sans-serif;font-size:10px;color:rgba(250,248,245,0.35);background:var(--darker);">Photo credits: Hotel New Otani garden by Kakidai, CC BY-SA 4.0; Daimon-zaka by AIR ISLAND, CC BY-SA 4.0. Both via Wikimedia Commons.</footer>
 
 <script>
   (function(){
