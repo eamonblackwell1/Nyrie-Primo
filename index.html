@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Month in Japan · Nyrie + Daryl</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Sen:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FAF8F5;
+    --dark:#1a1a1a;
+    --darker:#111111;
+    --burgundy:#722F37;
+    --gold:#B8977E;
+    --text-dark:#1a1a1a;
+    --text-grey:#888;
+    --text-light:rgba(250,248,245,0.75);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Sen',sans-serif;
+    font-size:17px;
+    line-height:1.8;
+    color:var(--text-dark);
+    background:var(--cream);
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:300;}
+  h1{font-size:clamp(48px,6vw,80px);line-height:1.08;}
+  h2{font-size:clamp(36px,4vw,52px);line-height:1.15;}
+  h3{font-size:clamp(22px,2.5vw,28px);font-weight:400;line-height:1.25;}
+
+  p{font-size:18px;line-height:1.85;}
+
+  .container{max-width:1100px;margin:0 auto;padding:0 60px;}
+
+  section{padding:120px 0;}
+  section.key{padding:150px 0;}
+
+  .light{background:var(--cream);color:var(--text-dark);}
+  .dark{background:var(--dark);color:var(--cream);}
+  .darker{background:var(--darker);color:var(--cream);}
+  .burg{background:var(--burgundy);color:var(--cream);}
+
+  .label{
+    font-family:'Sen',sans-serif;
+    font-size:11px;
+    letter-spacing:4px;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:22px;
+  }
+
+  .accent{width:40px;height:2px;background:var(--burgundy);margin:26px 0 34px;}
+  .dark .accent,.darker .accent,.burg .accent{background:var(--gold);}
+
+  .lede{font-size:20px;line-height:1.85;max-width:760px;}
+  .prose p{max-width:760px;margin-bottom:26px;}
+  .prose p:last-child{margin-bottom:0;}
+  .dark .prose p,.darker .prose p{color:var(--text-light);}
+  .dark .prose p strong,.darker .prose p strong{color:var(--cream);font-weight:500;}
+
+  /* HERO */
+  .hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    position:relative;
+    color:var(--cream);
+    /* Swap: hero.jpg (Kyoto full bloom or a Kumano cedar trail, 1920px+, subtle dark overlay baked in) */
+    background:
+      linear-gradient(180deg,rgba(17,17,17,0.72) 0%,rgba(26,26,26,0.55) 45%,rgba(17,17,17,0.88) 100%),
+      radial-gradient(120% 90% at 75% 15%,#3a2b2e 0%,#241a1c 45%,#141011 100%);
+  }
+  .hero .container{width:100%;}
+  .hero-meta{
+    font-family:'Sen',sans-serif;
+    font-size:12px;
+    letter-spacing:5px;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:30px;
+  }
+  .hero h1{margin-bottom:24px;}
+  .hero-sub{
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(22px,2.6vw,30px);
+    font-style:italic;
+    font-weight:300;
+    color:var(--text-light);
+    max-width:620px;
+    margin-bottom:40px;
+  }
+  .hero-route{
+    font-family:'Sen',sans-serif;
+    font-size:13px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    color:rgba(250,248,245,0.6);
+  }
+  .hero-route span{color:var(--gold);}
+
+  /* MIRROR / VISION */
+  .mirror .prose p{font-size:19px;}
+
+  /* MAP */
+  .map-wrap{margin-top:60px;max-width:820px;}
+  .map-wrap svg{width:100%;height:auto;display:block;}
+  .map-cap{
+    font-family:'Sen',sans-serif;
+    font-size:12px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-top:26px;
+  }
+
+  /* 1981 motif */
+  .yearmark{
+    display:inline-flex;
+    align-items:center;
+    gap:16px;
+    font-family:'Cormorant Garamond',serif;
+    font-size:32px;
+    font-weight:300;
+    color:var(--burgundy);
+    letter-spacing:2px;
+    margin:8px 0 30px;
+  }
+  .yearmark .arw{width:46px;height:1px;background:var(--gold);position:relative;}
+  .yearmark .arw::after{content:"";position:absolute;right:0;top:-3px;width:7px;height:7px;border-top:1px solid var(--gold);border-right:1px solid var(--gold);transform:rotate(45deg);}
+
+  /* CARDS */
+  .cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:30px;
+    margin-top:56px;
+  }
+  .card{
+    border:1px solid rgba(0,0,0,0.09);
+    padding:38px;
+    transition:transform .3s ease,border-color .3s ease;
+    background:rgba(255,255,255,0.35);
+  }
+  .card:hover{transform:translateY(-3px);border-color:var(--burgundy);}
+  .dark .card,.darker .card{border-color:rgba(255,255,255,0.1);background:rgba(255,255,255,0.02);}
+  .dark .card:hover,.darker .card:hover{border-color:var(--gold);}
+  .card p{font-size:16.5px;line-height:1.8;}
+  .dark .card p,.darker .card p{color:var(--text-light);}
+
+  .tag{
+    display:inline-block;
+    font-family:'Sen',sans-serif;
+    font-size:11px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    color:var(--burgundy);
+    background:rgba(114,47,55,0.07);
+    padding:6px 14px;
+    margin-bottom:20px;
+  }
+  .dark .tag,.darker .tag{color:var(--gold);background:rgba(184,151,126,0.1);}
+  .card-line{width:22px;height:2px;background:var(--gold);margin:0 0 18px;}
+  .card h3{margin-bottom:14px;}
+
+  /* SIGNATURE MOMENTS */
+  .moments{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:28px;
+    margin-top:56px;
+  }
+  .moment{
+    border-top:1px solid rgba(255,255,255,0.14);
+    padding-top:24px;
+  }
+  .moment .num{
+    font-family:'Cormorant Garamond',serif;
+    font-size:34px;
+    color:var(--gold);
+    line-height:1;
+    display:block;
+    margin-bottom:14px;
+  }
+  .moment p{font-size:17px;color:var(--text-light);line-height:1.6;}
+
+  /* HANDLE GRID */
+  .handle-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:56px;}
+  .handle-grid h3{margin-bottom:22px;color:var(--cream);}
+  .handle-list{list-style:none;}
+  .handle-list li{
+    font-family:'Sen',sans-serif;
+    font-size:16.5px;
+    line-height:1.65;
+    color:var(--text-light);
+    padding:16px 0 16px 24px;
+    border-bottom:1px solid rgba(255,255,255,0.08);
+    position:relative;
+  }
+  .handle-list li::before{content:"";position:absolute;left:0;top:24px;width:8px;height:1px;background:var(--gold);}
+  .handle-list li:last-child{border-bottom:none;}
+
+  .callout{
+    margin-top:60px;
+    border:1px solid rgba(184,151,126,0.35);
+    padding:44px;
+    background:rgba(184,151,126,0.05);
+  }
+  .callout h3{color:var(--gold);margin-bottom:16px;}
+  .callout p{color:var(--text-light);font-size:17px;max-width:none;}
+
+  /* TIERS */
+  .tier-close{
+    margin-top:48px;
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    font-size:22px;
+    color:var(--burgundy);
+    max-width:720px;
+  }
+
+  /* WHY NOW */
+  .whynow .prose p{font-size:19px;}
+
+  /* CLOSE */
+  .burg h2{margin-bottom:30px;}
+  .burg .prose p{color:rgba(250,248,245,0.85);font-size:19px;}
+  .signoff{margin-top:56px;}
+  .signoff .names{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:300;}
+  .signoff .brand{
+    font-family:'Sen',sans-serif;
+    font-size:12px;
+    letter-spacing:4px;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-top:10px;
+  }
+
+  /* REVEAL */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease;}
+  .reveal.visible{opacity:1;transform:none;}
+
+  @media (prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none;}
+    html{scroll-behavior:auto;}
+  }
+
+  /* RESPONSIVE */
+  @media (max-width:768px){
+    body{font-size:16px;}
+    p{font-size:16.5px;}
+    .container{padding:0 28px;}
+    section{padding:74px 0;}
+    section.key{padding:84px 0;}
+    .handle-grid{grid-template-columns:1fr;gap:44px;}
+    .callout{padding:32px;}
+    .mirror .prose p{font-size:17.5px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="container">
+    <div class="hero-meta reveal">A Month in Japan · March 2027</div>
+    <h1 class="reveal">Nyrie&nbsp;+&nbsp;Daryl</h1>
+    <p class="hero-sub reveal">Around Joseph and Frances' wedding, and far beyond it. One month, planned end to end, at your own pace.</p>
+    <div class="hero-route reveal">Tokyo <span>·</span> Kobe <span>·</span> Kyoto <span>·</span> Koyasan <span>·</span> Hiroshima <span>·</span> Okinawa</div>
+  </div>
+</header>
+
+<!-- WHAT WE HEARD -->
+<section class="light mirror">
+  <div class="container">
+    <div class="label reveal">What we heard</div>
+    <h2 class="reveal">You know how to travel.</h2>
+    <div class="accent reveal"></div>
+    <div class="prose">
+      <p class="reveal">You have crossed New Zealand on foot, 250 miles over five weeks. You have driven Australia end to end and tasted your way through its wine country. What you want in Japan is not a tour group waiting on a bus for the one person who cannot make the walk. You want your own pace, your own days, and someone who has already opened the right doors.</p>
+      <p class="reveal">You want nature more than museums. Hiking, coastline, mountains, the parts of Japan most itineraries skip. A few temples, the ones worth seeing, chosen rather than collected. You said it plainly: they start to look the same after five. We agree.</p>
+      <p class="reveal">You want to be comfortable without being showy. Rooms you look forward to at the end of a long day, not marble lobbies you pay to stand in. And for the wedding week in Kobe, you want to be under the same roof as Joseph, Frances, and the family, with nothing to arrange and nowhere to be but present.</p>
+      <p class="reveal">You told us you do not know what you do not know about Japan today. That part is ours. You have done the hard trips yourself. This one, you get to simply take.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SHAPE OF THE MONTH + MAP -->
+<section class="dark key">
+  <div class="container">
+    <div class="label reveal">The shape of the month</div>
+    <h2 class="reveal">One month, three movements.</h2>
+    <div class="accent reveal"></div>
+    <div class="prose">
+      <p class="reveal">The first eases you in and lands you at the wedding rested. The second is the wedding week itself, carried down to the last transfer. The third is the long, open stretch afterward, when Japan opens up and the cherry blossoms reach their peak.</p>
+      <p class="reveal">Nothing here is fixed to a rigid grid. The order and the pace stay yours, and we shape the details together as your dates firm up. What follows is the arc.</p>
+    </div>
+
+    <div class="map-wrap reveal">
+      <svg viewBox="0 0 760 480" role="img" aria-label="Route map from Tokyo to Okinawa">
+        <!-- route -->
+        <path d="M630,110 L360,232 L402,198 L398,306 L250,252 L118,404"
+              fill="none" stroke="#B8977E" stroke-width="1.6"
+              stroke-dasharray="1.5 7" stroke-linecap="round" opacity="0.75"/>
+        <!-- nodes -->
+        <g font-family="Sen, sans-serif">
+          <!-- Tokyo -->
+          <circle cx="630" cy="110" r="5" fill="#B8977E"/>
+          <text x="648" y="106" fill="#FAF8F5" font-size="16" letter-spacing="1">Tokyo</text>
+          <text x="648" y="124" fill="#B8977E" font-size="11" letter-spacing="2">ARRIVAL</text>
+          <!-- Kobe (wedding) -->
+          <circle cx="360" cy="232" r="8" fill="none" stroke="#722F37" stroke-width="1.5"/>
+          <circle cx="360" cy="232" r="5" fill="#B8977E"/>
+          <text x="344" y="228" text-anchor="end" fill="#FAF8F5" font-size="16" letter-spacing="1">Kobe</text>
+          <text x="344" y="246" text-anchor="end" fill="#B8977E" font-size="11" letter-spacing="2">THE WEDDING</text>
+          <!-- Kyoto -->
+          <circle cx="402" cy="198" r="5" fill="#B8977E"/>
+          <text x="418" y="194" fill="#FAF8F5" font-size="16" letter-spacing="1">Kyoto</text>
+          <text x="418" y="212" fill="#B8977E" font-size="11" letter-spacing="2">FULL BLOOM</text>
+          <!-- Koyasan + Kumano -->
+          <circle cx="398" cy="306" r="5" fill="#B8977E"/>
+          <text x="414" y="302" fill="#FAF8F5" font-size="16" letter-spacing="1">Koyasan + Kumano</text>
+          <text x="414" y="320" fill="#B8977E" font-size="11" letter-spacing="2">MOUNTAIN + TRAIL</text>
+          <!-- Hiroshima -->
+          <circle cx="250" cy="252" r="5" fill="#B8977E"/>
+          <text x="234" y="248" text-anchor="end" fill="#FAF8F5" font-size="16" letter-spacing="1">Hiroshima</text>
+          <text x="234" y="266" text-anchor="end" fill="#B8977E" font-size="11" letter-spacing="2">+ MIYAJIMA</text>
+          <!-- Okinawa -->
+          <circle cx="118" cy="404" r="5" fill="#B8977E"/>
+          <text x="134" y="400" fill="#FAF8F5" font-size="16" letter-spacing="1">Okinawa</text>
+          <text x="134" y="418" fill="#B8977E" font-size="11" letter-spacing="2">THE FINISH</text>
+        </g>
+      </svg>
+      <div class="map-cap reveal">Tokyo to Okinawa · the shape of the month</div>
+    </div>
+  </div>
+</section>
+
+<!-- MOVEMENT I -->
+<section class="light">
+  <div class="container">
+    <div class="label reveal">Movement one · Tokyo · before the wedding</div>
+    <h2 class="reveal">Arrival, and a return.</h2>
+    <div class="accent reveal"></div>
+    <div class="yearmark reveal">1981 <span class="arw"></span> 2027</div>
+    <div class="prose">
+      <p class="reveal">You land in Tokyo with room to breathe before anything is asked of you. A proper hotel, a real bed, and a day or two to let the flight fall away.</p>
+      <p class="reveal">There is a return built into these first days. In 1981 you stayed at the New Otani with your parents, and you still have the photographs of its garden. That garden is four hundred years old and still there. We put an evening at the New Otani back on your itinerary, forty-five years later, for a walk through it and a drink looking out over it. Some trips are worth closing a loop.</p>
+      <p class="reveal">Beyond that: Asakusa early in the morning, before the crowds, the one Tokyo temple worth the hour. The basement food halls you mentioned, the depachika, walked with someone who knows which counter does the best of each thing. And if you want a clear day looking at Mount Fuji, we take you out to Hakone. March gives the clearest views of the year. The climb itself is a summer season, so this is Fuji at its most photogenic, seen from an onsen town rather than a trailhead.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MOVEMENT II -->
+<section class="darker">
+  <div class="container">
+    <div class="label reveal">Movement two · Kobe + Osaka · March 22 to 27</div>
+    <h2 class="reveal">The wedding week, carried for you.</h2>
+    <div class="accent reveal"></div>
+    <div class="prose">
+      <p class="reveal">For these six days, your only role is to be the aunt and uncle. You are booked into the same hotel as Joseph, Frances, and the wedding party. Every transfer between Kobe and Osaka, every welcome dinner and open evening, every gap in the schedule is arranged and accounted for.</p>
+      <p class="reveal">If the family travels out a week early, we fold you into that plan as it takes shape. You raised that possibility on our call, and we are holding room for it. When the couple's dates lock, yours lock with them, and you never have to chase a detail.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MOVEMENT III -->
+<section class="light key">
+  <div class="container">
+    <div class="label reveal">Movement three · after the wedding · about three weeks</div>
+    <h2 class="reveal">The long way through Japan.</h2>
+    <div class="accent reveal"></div>
+    <div class="prose">
+      <p class="reveal">This is the part you came to us for. Three unhurried weeks, sequenced on purpose. We hold Kyoto until after the wedding, because that is when the cherry blossoms reach their peak across the Kansai region. You walk into full bloom, not a week early.</p>
+      <p class="reveal">From there the country opens: an old pilgrimage trail underfoot, a night inside a working monastery, the sea in the far south. Five chapters, each one chosen against what you told us you wanted.</p>
+    </div>
+
+    <div class="cards">
+      <div class="card reveal">
+        <span class="tag">Kyoto · in full bloom</span>
+        <div class="card-line"></div>
+        <h3>Kyoto in Bloom</h3>
+        <p>The Philosopher's Path under cherry blossom, exactly the walk you named. Kinkaku-ji, the golden temple, which earns its place. A morning of tea and quiet, and a machiya townhouse or a fine ryokan to come back to. Two or three temples across the whole city, chosen with care, not a checklist of twenty.</p>
+      </div>
+      <div class="card reveal">
+        <span class="tag">Koyasan · the still center</span>
+        <div class="card-line"></div>
+        <h3>A Night on the Mountain</h3>
+        <p>One night in a working Shingon monastery on Mount Koya. Vegetarian temple cuisine served in your room, the dawn fire ritual if you wake for it, and the lantern-lit paths of Okunoin, the great cemetery in the cedars, after dark. This is the one deep temple experience that makes all the others unnecessary.</p>
+      </div>
+      <div class="card reveal">
+        <span class="tag">Kumano Kodo · on foot</span>
+        <div class="card-line"></div>
+        <h3>The Pilgrim Trails</h3>
+        <p>Two or three days walking the Kumano Kodo, the thousand-year-old pilgrimage routes through the Kii mountains, with a private English-speaking guide. Village inns at night, a hot spring at the end of each day, and World Heritage forest with no tour buses in sight. This is where your legs get their trip.</p>
+      </div>
+      <div class="card reveal">
+        <span class="tag">Hiroshima + Miyajima</span>
+        <div class="card-line"></div>
+        <h3>West to the Sea Gate</h3>
+        <p>Hiroshima, which you asked for, given the time and the weight it deserves. Then across to Miyajima and its floating red torii gate, and a night on the island after the day crowds leave, when the deer and the tide have the place back.</p>
+      </div>
+      <div class="card reveal">
+        <span class="tag">Okinawa · the finish</span>
+        <div class="card-line"></div>
+        <h3>South to Okinawa</h3>
+        <p>You named Okinawa, so we end there. Late March opens the beaches. The last of the winter whales offshore, snorkeling in the clear water of the Kerama Islands, the drive out over Kouri Bridge, and slow final days in the sun. The sea is warm enough to enjoy, cool enough that we would put you in a light wetsuit to snorkel. We would rather tell you that now than have you find out at the water.</p>
+      </div>
+      <div class="card reveal">
+        <span class="tag">Throughout · your pace</span>
+        <div class="card-line"></div>
+        <h3>Room to Change Your Mind</h3>
+        <p>None of this is locked to a stopwatch. A day you love, you stay longer. A morning you want to yourself, you take it. The structure holds the trip together. The pace stays entirely yours.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SIGNATURE MOMENTS -->
+<section class="dark">
+  <div class="container">
+    <div class="label reveal">Signature moments</div>
+    <h2 class="reveal">Six moments from the month.</h2>
+    <div class="accent reveal"></div>
+    <p class="lede reveal" style="color:var(--text-light);">The days you will describe to everyone back home.</p>
+    <div class="moments">
+      <div class="moment reveal"><span class="num">01</span><p>The New Otani garden, forty-five years later.</p></div>
+      <div class="moment reveal"><span class="num">02</span><p>The dawn fire ritual at Koyasan.</p></div>
+      <div class="moment reveal"><span class="num">03</span><p>A private day on the Kumano Kodo.</p></div>
+      <div class="moment reveal"><span class="num">04</span><p>Kyoto under full bloom.</p></div>
+      <div class="moment reveal"><span class="num">05</span><p>The floating torii at dusk, Miyajima.</p></div>
+      <div class="moment reveal"><span class="num">06</span><p>Whales offshore, Okinawa.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="darker key">
+  <div class="container">
+    <div class="label reveal">How it works</div>
+    <h2 class="reveal">What we carry, and what you carry.</h2>
+    <div class="accent reveal"></div>
+    <div class="handle-grid">
+      <div class="reveal">
+        <h3>Before you land</h3>
+        <ul class="handle-list">
+          <li>Every hotel, ryokan, train, domestic flight, and transfer booked and confirmed.</li>
+          <li>Luggage forwarded ahead, so you travel light between cities.</li>
+          <li>Restaurant reservations at the places worth it, and none of the tourist traps.</li>
+          <li>A clear day-by-day you can actually follow, in plain English.</li>
+        </ul>
+      </div>
+      <div class="reveal">
+        <h3>While you travel</h3>
+        <ul class="handle-list">
+          <li>Private bilingual guides at the moments that need them: Kumano, Kyoto, the Okinawa water day.</li>
+          <li>Transit cards, cash and ATM strategy, and connectivity sorted on arrival day.</li>
+          <li>A direct line to us the whole month, for the change of plan or the closed restaurant.</li>
+          <li>We are not walking beside you for three weeks. We build the month so you do not need us to be, and we are one message away when you do.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout reveal">
+      <h3>Bilingual on both sides</h3>
+      <p>Most planning here is done halfway. We handle the Japanese directly, from the ryokan that does not take foreign bookings to the guide who speaks the dialect of the trail. That is the difference between a trip that works and one that almost does.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TWO WAYS -->
+<section class="light">
+  <div class="container">
+    <div class="label reveal">Two ways to travel it</div>
+    <h2 class="reveal">The same month, two ways.</h2>
+    <div class="accent reveal"></div>
+    <p class="lede reveal">You mentioned a comfortable middle, and a step above it. The route, the experiences, and the care are the same in both. What changes is where you sleep and how you move.</p>
+    <div class="cards">
+      <div class="card reveal">
+        <span class="tag">The month, well made</span>
+        <div class="card-line"></div>
+        <h3>Refined and easy</h3>
+        <p>Refined hotels and character ryokan throughout. A Kyoto machiya and Okinawa's best coastal stays. Private guides on the signature days, comfortable rail between cities with reserved seats and forwarded luggage. Everything you need, nothing you pay for and never use.</p>
+      </div>
+      <div class="card reveal">
+        <span class="tag">The month, elevated</span>
+        <div class="card-line"></div>
+        <h3>A longer hand on the country</h3>
+        <p>A step up at every stay: the higher room categories, the ryokan with a private onsen, a beachfront resort to finish on. More private car transfers where a train would mean a change or a wait. More guided days, deeper into each place. The same trip, with more room to breathe inside it.</p>
+      </div>
+    </div>
+    <p class="tier-close reveal">We will walk through the investment for each on our call, all in and nothing hidden, so you can choose the one that feels right.</p>
+  </div>
+</section>
+
+<!-- WHY NOW -->
+<section class="dark whynow">
+  <div class="container">
+    <div class="label reveal">Why now</div>
+    <h2 class="reveal">One reason not to wait.</h2>
+    <div class="accent reveal"></div>
+    <div class="prose">
+      <p class="reveal">Full-bloom Kyoto is the most requested week of the Japanese year, and the rooms that matter for early April 2027 are filling now, eight months out. The same is true of the wedding hotel in Kobe. When you say go, the first thing we do is lock those two, before the calendar decides for us. Everything else we can shape at leisure. These two we cannot.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSE -->
+<section class="burg key">
+  <div class="container">
+    <h2 class="reveal">We are already planning the wedding. Let us plan the month around it.</h2>
+    <div class="accent reveal"></div>
+    <div class="prose">
+      <p class="reveal">You are here for Joseph and Frances, for the people who raised him. The month should feel like more than the trip to a wedding and back. Give us the word on our call, and we start building it.</p>
+      <p class="reveal">We will bring both versions, answer anything still open, and take it from there.</p>
+    </div>
+    <div class="signoff reveal">
+      <div class="names">Juri&nbsp;+&nbsp;Eamon</div>
+      <div class="brand">Married in Japan</div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function(){
+    var els = document.querySelectorAll('.reveal');
+    if(!('IntersectionObserver' in window)){
+      els.forEach(function(e){e.classList.add('visible');});
+      return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          en.target.classList.add('visible');
+          io.unobserve(en.target);
+        }
+      });
+    },{threshold:0.12,rootMargin:'0px 0px -8% 0px'});
+    els.forEach(function(e){io.observe(e);});
+  })();
+</script>
+
+</body>
+</html>
